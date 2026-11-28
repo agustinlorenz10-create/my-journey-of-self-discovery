@@ -1,244 +1,690 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Journey of Self-Discovery</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#0b1120;color:#e8edf7;line-height:1.8}
-header{padding:18px;background:#111a2c;border-bottom:1px solid #263650;position:sticky;top:0;z-index:100}
-.logo{color:#67aaff;font-size:21px;font-weight:bold}
-nav{display:flex;gap:15px;overflow-x:auto;margin-top:12px;padding-bottom:5px}
-nav a{color:#c3d2e8;text-decoration:none;white-space:nowrap;font-size:13px}
-nav a:hover{color:#67aaff}
-section{padding:50px 22px;scroll-margin-top:120px}
-.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center}
-.tag{color:#67aaff;text-transform:uppercase;letter-spacing:2px;font-size:12px}
-h1{font-size:39px;line-height:1.25;margin:15px 0}
-h1 span,h2 span{color:#67aaff}
-h2{font-size:27px;margin:12px 0}
-h3{margin-bottom:10px}
-p{color:#b4c1d6;margin-bottom:14px}
-.card{background:#141f33;border:1px solid #263650;padding:20px;border-radius:14px;margin-top:18px}
-.photo{margin:20px 0;text-align:center}
-.photo img{display:block;width:100%;max-width:400px;max-height:500px;height:auto;object-fit:cover;object-position:center;border-radius:15px;border:1px solid #263650;margin:auto}
-.quote{border-left:3px solid #67aaff;padding:15px;background:#111a2c;color:#dce8fa;border-radius:5px;margin-top:20px}
-.label{color:#67aaff;font-size:13px;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-.goal{background:#141f33;border:1px solid #263650;border-radius:12px;padding:18px}
-.goal p{margin-bottom:0}
-footer{background:#111a2c;text-align:center;padding:30px 20px;color:#8190a9;font-size:13px}
-footer p{margin-bottom:5px}
-.top{display:inline-block;margin-top:18px;color:#67aaff;text-decoration:none}
-@media(min-width:700px){
-section{padding:75px 15%}
-header{padding:22px 8%}
-h1{font-size:60px}
-.grid{grid-template-columns:1fr 1fr}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0B1020;
+    color: #E9EDF7;
+    line-height: 1.8;
+}
+
+header {
+    background: #111A30;
+    padding: 20px 5%;
+    border-bottom: 1px solid #293650;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #68A5F8;
+    margin-bottom: 15px;
+}
+
+nav ul {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+nav a {
+    color: #C5D0E5;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #68A5F8;
+}
+
+section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 75px 7%;
+    scroll-margin-top: 125px;
+}
+
+.section-label {
+    color: #68A5F8;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: clamp(30px, 6vw, 45px);
+    line-height: 1.3;
+    margin-bottom: 30px;
+}
+
+.blue {
+    color: #68A5F8;
+}
+
+.description {
+    color: #B8C3D8;
+    font-size: 17px;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: radial-gradient(ellipse at top right, #172b50, #0B1020 65%);
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 75px);
+    line-height: 1.15;
+    margin: 30px 0;
+}
+
+.hero p {
+    color: #B8C3D8;
+    font-size: 18px;
+    max-width: 650px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 27px;
+    border: 1px solid #68A5F8;
+    color: #68A5F8;
+    text-decoration: none;
+    border-radius: 7px;
+    width: fit-content;
+}
+
+/* PROFILE */
+
+.profile-image {
+    width: 100%;
+    max-width: 350px;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+    border: 1px solid #52698D;
+    margin-top: 35px;
+}
+
+/* ABOUT */
+
+.about-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.about-layout img {
+    width: 210px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid #68A5F8;
+}
+
+.about-content {
+    flex: 1;
+}
+
+/* CONTENT CARDS */
+
+.card {
+    background: #111A30;
+    border: 1px solid #293B59;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    color: #68A5F8;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.card p,
+.about-content p {
+    color: #C5D0E5;
+    font-size: 15px;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+.card p:last-child,
+.about-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.gallery .card {
+    margin: 0;
+    padding: 12px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.gallery h3 {
+    color: #68A5F8;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.gallery p {
+    font-size: 13px;
+    color: #B8C3D8;
+    text-align: left;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111A30;
+    border-top: 1px solid #293B59;
+    text-align: center;
+    padding: 30px 15px;
+    color: #9EABC2;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    nav ul {
+        gap: 20px;
+        padding-bottom: 5px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 60px 6%;
+        scroll-margin-top: 115px;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .about-layout {
+        flex-direction: column;
+    }
+
+    .about-layout img {
+        width: 100%;
+        max-width: 280px;
+        height: 270px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: 220px;
+    }
 }
 </style>
 </head>
+
 <body>
 
-<header id="top">
-<div class="logo">Self-Discovery.</div>
+<header>
 <nav>
-<a href="#home">Home</a>
-<a href="#philosophical">Philosophy</a>
-<a href="#sociological">Society</a>
-<a href="#anthropological">Culture</a>
-<a href="#psychological">Psychology</a>
-<a href="#physical">Physical</a>
-<a href="#digital">Digital</a>
-<a href="#future">Future</a>
-<a href="#reflection">Reflection</a>
+    <div class="logo">Self-Discovery.</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#society">Society</a></li>
+        <li><a href="#culture">Culture</a></li>
+        <li><a href="#psychology">Psychology</a></li>
+        <li><a href="#physical">Physical</a></li>
+        <li><a href="#digital">Digital</a></li>
+        <li><a href="#future">Future</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+    </ul>
 </nav>
 </header>
 
+<!-- HOME -->
+
 <section class="hero" id="home">
-<p class="tag">Understanding the Self  E-Portfolio</p>
-<h1>My Journey of<br><span>Self-Discovery.</span></h1>
-<p>A journey of understanding who I am, what shapes me, what I value, and who I want to become.</p>
 
-<div class="photo">
-<img src="profile.jpg" alt="My Profile Photo">
-</div>
+    <p class="section-label">
+        UNDERSTANDING THE SELF E-PORTFOLIO
+    </p>
 
-<div class="quote">"Believe in yourself and keep moving forward."</div>
+    <h1>
+        My Journey of<br>
+        <span class="blue">Self-Discovery.</span>
+    </h1>
 
-<div class="card">
-<h3>Who Am I?</h3>
-<p>I am a shy and quiet person who is more comfortable around people I trust. I sometimes feel afraid of facing unfamiliar situations, and I can also be dependent on the people close to me, especially my family. I am more of a homeboy because I prefer staying at home rather than going out. I enjoy watching movies and series, playing games, and sometimes just sleeping or relaxing in my free time. I feel more comfortable and at peace when I am at home.
+    <p>
+        A journey of understanding who I am,
+        what shapes me, what I value, and
+        who I want to become.
+    </p>
 
-I also enjoy computers and gaming, which have been some of my interests since I was younger. I have made mistakes in the past, especially when I was younger and did not always listen to my parents. However, those experiences taught me to understand their advice and appreciate their efforts more. My family, interests, and experiences have helped shape who I am today. I may not be the most confident person, but I am willing to learn and improve. I am still discovering myself as I grow and experience new things.</p>
-</div>
+    <a href="#about" class="button">
+        Explore My Journey
+    </a>
+
+    <img src="psychology.jpg"
+         alt="My Profile"
+         class="profile-image">
+
 </section>
 
-<section id="philosophical">
-<p class="tag">01 · Philosophy</p>
-<h2>The <span>Philosophical Self</span></h2>
-<h3>What Defines Me?</h3>
-<div class="photo"><img src="philosophy.jpg" alt="Philosophical Self"></div>
-<div class="card">
-<p class="label">Personal Reflection · </p>
-<p>My Journey of Self-Discovery
+<!-- WHO AM I -->
 
-I believe that the experiences we have in life help shape who we become. I am a person who has learned many things from my family, especially from my parents. When I was younger, I did not always understand why they corrected me or told me what to do. I sometimes talked back to my mother when she was angry or correcting me. I also used to take money from my parents so I could play at a computer shop, and I often ignored their advice because I was more interested in gaming. As I grew older, I realized that my parents were only trying to guide me and teach me how to become a better person.
+<section id="about">
 
-My parents' separation also became an important part of my life. I experienced living and studying with different parents at different times. These experiences taught me how to adjust to different situations and appreciate their efforts.
+    <p class="section-label">GET TO KNOW ME</p>
 
-This connects to John Locke's view that our experiences, memories, and environment help shape our identity. Looking back, I realize that even my mistakes became lessons that helped me grow into the person I am today.</p>
-</div>
+    <h2 class="section-title">
+        Who <span class="blue">Am I?</span>
+    </h2>
+
+    <div class="about-layout">
+
+        <img src="profile.jpg" alt="My Profile Photo">
+
+        <div class="about-content">
+
+            <p>
+            I am a simple, quiet, and shy person who may not easily express myself around others, but I become funny, caring, and comfortable when I am with people I trust. Beyond my personality, I am someone who continues to dream despite the challenges I have experienced in life.
+            </p>
+
+            <p>
+            Growing up with separated parents has taught me to become more independent, mature, strong, and understanding. My older sister has played a very important role in my life. She became more than just a sibling because she took on the role of a second parent. She has guided me, cared for me, listened to my problems, and given me advice whenever I needed support. I am truly grateful to have her in my life.
+            </p>
+
+            <p>
+            One of my greatest motivations is my family. Coming from a family that experiences financial difficulties, I dream of finishing my Bachelor of Science in Information Technology degree and finding a job abroad. I want to overcome poverty and help provide a better life for my family.
+            </p>
+
+            <p>
+            I am proud of myself because despite life's challenges, I continue to study, work toward my dreams, and believe that better opportunities are waiting for me. I may still have many things to learn and improve, but I know that every step I take brings me closer to the person I want to become.
+            </p>
+
+        </div>
+    </div>
 </section>
 
-<section id="sociological">
-<p class="tag">02 · Society</p>
-<h2>The <span>Sociological Self</span></h2>
-<h3>Me and Society</h3>
-<div class="photo"><img src="society.png" alt="My Family and Friends"></div>
-<div class="card">
-<p class="label">Personal Reflection · </p>
-<p>
+<!-- PHILOSOPHICAL SELF -->
 
-The people around me have influenced who I am today. My family has had the biggest influence on me because they are the people I spend most of my time with. My parents taught me important lessons through their advice and the mistakes I made while growing up. My ate also became someone I rely on, especially when I feel unsure or afraid. Because of my family, I learned the importance of listening, respecting others, and becoming responsible.
+<section id="philosophy">
 
-My friends and classmates have also influenced me. Since I am a shy person, I sometimes find it difficult to approach or talk to other people. However, being around my friends and classmates has slowly helped me become more comfortable interacting with others. School has also taught me how to cooperate, communicate, and adjust to different personalities.
+    <p class="section-label">UNDERSTANDING MY BELIEFS</p>
 
-I relate this to George Herbert Mead’s idea that the self develops through interaction with others. The way my family, friends, school, and community treat and influence me has helped shape how I see myself and how I behave around others. My identity is not formed by me alone but also by the people and experiences around me.</p>
-</div>
+    <h2 class="section-title">
+        The Philosophical Self:
+        <span class="blue">What Defines Me?</span>
+    </h2>
+
+    <div class="card">
+
+        <p>
+        My personal philosophy in life is that our experiences shape who we are, and no matter how difficult life becomes, we should never stop fighting for our dreams. I believe that every experience, whether good or bad, teaches us valuable lessons that help us grow and become stronger individuals.
+        </p>
+
+        <p>
+        My understanding of myself relates to the philosophy of John Locke, who believed that human knowledge and understanding develop through experiences. I can relate to this idea because the challenges I have experienced have helped shape my personality and perspective in life. Growing up with family challenges taught me to become more independent and mature. My family's financial struggles also motivated me to work harder and pursue my education. My older sister's guidance and support have taught me the importance of love, sacrifice, and appreciation.
+        </p>
+
+        <p>
+        One important lesson I have learned is that having a difficult life does not mean I cannot achieve my dreams. I remind myself that my current situation does not determine my future. I want to finish my studies, find a job abroad, and help my family overcome financial difficulties. I believe that through patience, hard work, and determination, my sacrifices will eventually be worth it.
+        </p>
+
+    </div>
 </section>
 
-<section id="anthropological">
-<p class="tag">03 · Culture</p>
-<h2>The <span>Anthropological Self</span></h2>
-<h3>My Cultural Identity</h3>
-<div class="photo"><img src="culture.jpg" alt="My Culture"></div>
-<div class="card">
-<p class="label">Personal Reflection ·  </p>
-<p>
+<!-- SOCIOLOGICAL SELF -->
 
-My culture is an important part of who I am because it influences the way I communicate, think, and interact with other people. I speak Bisaya, which is the language I commonly use with my family and the people around me. Some of my friends speak Chavacano, and although I cannot speak it, I can understand what they are saying. Being exposed to different languages has helped me communicate with different people and appreciate the diversity of the community around me.
+<section id="society">
 
-I was also raised as a Roman Catholic, which is an important part of my family and personal life. I attend church and follow the usual practices and traditions that I grew up with. My religion has taught me values such as respect, kindness, gratitude, and helping others.
+    <p class="section-label">MY CONNECTION WITH OTHERS</p>
 
-I may not follow many unusual traditions, but I believe that ordinary parts of my daily life can still shape my identity. My language, religion, family, friends, and environment have influenced my values and the way I see myself. These experiences are important parts of my cultural identity.</>
-</div>
+    <h2 class="section-title">
+        The Sociological Self:
+        <span class="blue">Me and Society</span>
+    </h2>
+
+    <div class="card">
+
+        <p>
+        The people around me have played an important role in shaping who I am today. Among them, my older sister has had the greatest influence on my life. Since my parents are separated, she has taken on a parental role by providing my allowance, supporting my education, attending my graduation, and guiding me through life's challenges. I am truly grateful because she has always been there for me.
+        </p>
+
+        <p>
+        My friends and classmates have also helped me become more comfortable around other people. At first, I was shy and hesitant to make friends. However, as time passed, some of them approached me and started building friendships with me. Eventually, I became more comfortable communicating and socializing with others. I also met people who taught me valuable life lessons, such as being confident, brave, responsible, and respectful.
+        </p>
+
+        <p>
+        My experiences relate to George Herbert Mead's theory, which explains that our sense of self develops through social interactions. I believe that without the people who supported and influenced me, I might still be hiding inside my comfort zone and struggling to socialize. Through them, I have slowly learned to become more confident and open to others.
+        </p>
+
+    </div>
 </section>
 
-<section id="psychological">
-<p class="tag">04 · Psychology</p>
-<h2>The <span>Psychological Self</span></h2>
-<h3>Understanding My Inner Self</h3>
-<div class="photo"><img src="psychology.jpg" alt="My Personality"></div>
-<div class="card">
-<p class="label">Personal Reflection · </p>
-<p>
+<!-- ANTHROPOLOGICAL SELF -->
 
-When I think about my inner self, I see myself as someone who is quiet and reserved. I do not always express what I feel, especially when I am around people I am not comfortable with. I can be nervous when facing unfamiliar situations, and sometimes I overthink things before making a decision. Because of this, I may doubt myself even when I am capable of doing something.
+<section id="culture">
 
-One of my strengths is that I can reflect on my actions and recognize when I make mistakes. I am also willing to learn from my experiences and improve myself. However, one of my weaknesses is that I can lack confidence and sometimes allow fear to stop me from trying new things. I also tend to keep my thoughts to myself instead of expressing them openly.
+    <p class="section-label">MY ROOTS AND TRADITIONS</p>
 
-I am still learning to understand and accept these parts of myself. I know I do not have to change everything about my personality. Instead, I want to become more confident, handle my emotions better, and slowly become comfortable with who I am. This is part of my journey of understanding myself.</p>
-</div>
+    <h2 class="section-title">
+        The Anthropological Self:
+        <span class="blue">My Cultural Identity</span>
+    </h2>
+
+    <div class="card">
+
+        <p>
+        My cultural identity is an important part of who I am. Growing up in a Filipino family, I learned the importance of respect, family, kindness, and gratitude. Some of the traditions and practices I grew up with include pagmamano to elders, attending family gatherings during special occasions, and celebrating fiestas. Although I do not attend church as often as before, my Roman Catholic background remains part of my cultural identity.
+        </p>
+
+        <p>
+        Being part of Filipino and Bisaya culture has influenced the way I think and interact with other people. I learned to respect older individuals, value family relationships, help others, and appreciate even the simple things in life. I am also familiar with different languages, including Bisaya, Chavacano, Filipino, and English. These languages allow me to communicate with different people and understand different ways of expressing ourselves.
+        </p>
+
+        <p>
+        I am proud of my cultural background because Filipino culture teaches us to respect others, value family, practice hospitality, and remain grateful despite life's difficulties. These traditions, beliefs, and values have helped shape my identity and continue to influence the person I am becoming.
+        </p>
+
+    </div>
 </section>
+
+<!-- PSYCHOLOGICAL SELF -->
+
+<section id="psychology">
+
+    <p class="section-label">MY INNER THOUGHTS AND EMOTIONS</p>
+
+    <h2 class="section-title">
+        The Psychological Self:
+        <span class="blue">Understanding My Inner Self</span>
+    </h2>
+
+    <div class="card">
+
+        <p>
+        I describe myself as a shy and introverted person who is sometimes sensitive, emotional, and an overthinker. Although I may seem quiet around other people, I can become funny and comfortable when I am with those I trust. I also consider myself caring, independent, and understanding. However, I recognize that I still have weaknesses, such as a lack of confidence, fear of failure, difficulty expressing my emotions, and procrastination.
+        </p>
+
+        <p>
+        When I feel sad or face problems, I usually stay quiet and spend time alone in my room thinking about what I am going through. Sometimes, I play games to distract myself, although I know that the things bothering me do not always disappear immediately. These experiences have helped me realize that understanding my emotions is an important part of knowing myself.
+        </p>
+
+        <p>
+        I want to become more confident, emotionally strong, and comfortable expressing my feelings. I also want to overcome my habit of overthinking and learn to face challenges instead of keeping everything to myself. I believe that self-improvement takes time, and I am still learning to accept my weaknesses while appreciating my strengths.
+        </p>
+
+    </div>
+</section>
+
+<!-- PHYSICAL SELF -->
 
 <section id="physical">
-<p class="tag">05 · Body and Self</p>
-<h2>The <span>Physical Self</span></h2>
-<h3>Appreciating Who I Am</h3>
-<div class="photo"><img src="physical.jpg" alt="My Physical Self"></div>
-<div class="card">
-<p class="label">Personal Reflection · </p>
-<p>
 
-My feelings about myself are not always the same. There are times when I feel confident and comfortable with how I look, but there are also times when I become unsure of myself. Sometimes, I look at myself and feel satisfied, while other times I notice things that make me question how I see myself. I think this is normal because I am still learning more about myself.
+    <p class="section-label">SELF-ACCEPTANCE AND SELF-CARE</p>
 
-I also do not always feel like I completely understand who I am. There are moments when I question my personality, appearance, and the kind of person I want to become. Instead of forcing myself to have everything figured out, I am learning to accept that self-discovery takes time.
+    <h2 class="section-title">
+        Physical Self:
+        <span class="blue">Appreciating Who I Am</span>
+    </h2>
 
-I want to take better care of myself and appreciate the things my body allows me to do. I also want to stop putting too much pressure on myself to look or act a certain way. For me, appreciating myself means accepting that I can have confident days and uncertain days. I am still growing, and I believe that understanding and accepting myself is part of that process.</p>
-</div>
+    <div class="card">
+
+        <p>
+        My perception of my physical appearance has changed through different experiences in my life. There were times when I felt insecure about how I looked and compared myself to other people. During my past relationship, I sometimes compared myself to handsome men my girlfriend showed me on TikTok. This made me question my appearance and wonder if I was good enough. Because of that experience, I realized how comparison can affect my confidence and self-esteem.
+        </p>
+
+        <p>
+        As time passed, I began to understand that my worth should not depend only on my physical appearance. I am still learning to accept myself and appreciate who I am, even though I have insecurities. For my self-care, I practice proper hygiene, fix myself before going out, drink enough water, and sometimes use skincare products to take care of my skin.
+        </p>
+
+        <p>
+        I believe that taking care of my physical self is not only about looking good but also about respecting and valuing myself. I may not be perfect, but I deserve self-love and acceptance just like everyone else.
+        </p>
+
+    </div>
 </section>
+
+<!-- DIGITAL SELF -->
 
 <section id="digital">
-<p class="tag">06 · Online Identity</p>
-<h2>The <span>Digital Self</span></h2>
-<h3>Who Am I Online?</h3>
-<div class="photo"><img src="digital.jpg" alt="My Digital Self"></div>
-<div class="card">
-<p class="label">Personal Reflection · </p>
-<p>
 
-My digital self is mostly about how I communicate and use the internet in my daily life. I usually use social media to communicate with my friends and family and for school-related purposes. I do not really post a lot of things about myself online. I am more of a quiet or nonchalant person when it comes to social media, so I mostly just use it when I need to talk to someone, check messages, or do something related to school.
+    <p class="section-label">MY ONLINE IDENTITY</p>
 
-The way I am online is generally similar to how I am in real life. I do not try to create a different personality or pretend to be someone else online. I simply use social media as a way to communicate and stay connected with people who are important to me.
+    <h2 class="section-title">
+        Digital Self:
+        <span class="blue">My Identity in the Online World</span>
+    </h2>
 
-I also try to use the internet responsibly. I avoid posting things that could cause problems for myself or other people, and I try to think before sharing or saying something online. For me, being a responsible digital citizen means using social media properly, respecting others, and knowing when something should remain private.</p>
-</div>
+    <div class="card">
+
+        <p>
+        My personality on social media is mostly the same as my personality in real life because I am generally a quiet and shy person. I am not someone who frequently posts or shares personal updates online. Instead, I usually use social media to watch TikTok videos, communicate with friends, read posts, and search for things that interest me.
+        </p>
+
+        <p>
+        However, I noticed that I sometimes feel more comfortable expressing myself through chats than during face-to-face conversations. When communicating online, I feel less shy because I have more time to think about what I want to say. In contrast, I sometimes struggle to express myself when talking to someone personally.
+        </p>
+
+        <p>
+        I also believe that being responsible online is important. I should respect other people's opinions, avoid spreading fake news, protect my personal information, and think carefully before posting or commenting. Social media allows me to connect with others, but I understand that my actions online can affect other people. I want to maintain a positive digital identity by being respectful, careful, and responsible whenever I use the internet.
+        </p>
+
+    </div>
 </section>
+
+<!-- FUTURE SELF -->
 
 <section id="future">
-<p class="tag">07 · Aspirations</p>
-<h2>My <span>Future Self</span></h2>
-<h3>Who Do I Want to Become?</h3>
-<p>My vision, goals, and the steps I want to take toward the future.</p>
-<div class="photo"><img src="future.jpg" alt="My Future"></div>
 
-<div class="grid">
-<div class="goal">
-<h3>🎓 Education</h3>
-<p>My main educational goal is to finish my Bachelor of Science in Information Technology (BSIT) degree. I want to successfully complete college and gain enough knowledge and skills that I can use in my future career. After graduating, I want to look for opportunities to work abroad because I want to experience working in another country and explore better career opportunities. I also want to become more independent and build a stable future for myself. Finishing my degree is the first important step toward achieving these goals.</p>
-</div>
-<div class="goal">
-<h3>💻 Career</h3>
-<p>I want to have a career related to Information Technology after I graduate. I am interested in working abroad because I want to experience working in a different country and find better career opportunities. I also want to have a stable job where I can use the skills I learned from BSIT. I hope to build a successful career, become financially independent, and eventually be able to support my family.</p>
-</div>
-<div class="goal">
-<h3>🌱 Personal Growth</h3>
-<p>I want to become more independent and responsible as I grow older. I want to improve my communication skills and become more confident when dealing with different people and situations. I also want to become better at making decisions on my own and handling problems without always depending on others. I want to develop a mindset that helps me stay calm, learn from my mistakes, and keep improving myself.</p>
-</div>
-<div class="goal">
-<h3>🗺️ My Plan</h3>
-<p>My first step is to focus on finishing my BSIT degree and doing my best in college. I will continue learning about Information Technology and improve my skills outside of school. After graduating, I plan to look for job opportunities abroad and prepare the requirements I need to work there. I will also work on my communication skills and gain experience that can help me in my career. I know it will take time and effort, so I will focus on one step at a time.</p>
-</div>
-</div>
+    <p class="section-label">MY GOALS AND ASPIRATIONS</p>
 
-<div class="card">
-<p class="label">Personal Reflection · </p>
-<p>In the next 5 to 10 years, I see myself as a more independent, mature, and responsible person. I hope to have already finished my BSIT degree and be working in the IT field, possibly abroad. I want to experience living in another country, meet different people, and become more capable of handling things on my own.
+    <h2 class="section-title">
+        Future Self:
+        <span class="blue">The Person I Want to Become</span>
+    </h2>
 
-I imagine myself having a stable job, being financially independent, and hopefully having my own house. I also hope that by then, I can support my parents and repay them for everything they have done for me. I want to be able to buy them the things they want and give them a comfortable life as a way of showing my appreciation. And maybe, hopefully, I will have a wife by then joke lang hahaha.
+    <div class="card">
 
-Most importantly, I want my future self to be someone who is confident, responsible, and capable of taking care of himself and the people he loves. I know I still have a lot to learn, but I hope that in 5 to 10 years, I can look back and be proud of how far I have come.</p>
-</div>
+        <p>
+        In the next five to ten years, I imagine myself living a more stable and independent life. One of my biggest dreams is to have a house of my own, even if it is small. I also want to have a stable job that will allow me to support myself and provide for my family, even in simple ways. I do not dream of becoming rich overnight. I simply want to live comfortably, help my family, and give them a better life.
+        </p>
+
+        <p>
+        To achieve these goals, I know that I need to finish my Bachelor of Science in Information Technology degree, improve my IT skills, gain work experience, save money, and find a good job. I am also open to working abroad if it gives me better opportunities.
+        </p>
+
+        <p>
+        Aside from my career and financial goals, I want to improve myself personally. I want to become more confident, independent, emotionally strong, financially responsible, and better at communicating with others. I know that reaching my dreams will take time, patience, and hard work. I may face challenges along the way, but I will continue moving forward because I want my sacrifices today to become a better future for myself and my family.
+        </p>
+
+    </div>
 </section>
+
+<!-- MY GALLERY -->
+
+<section id="gallery">
+
+    <p class="section-label">MY MEMORIES AND EXPERIENCES</p>
+
+    <h2 class="section-title">
+        My <span class="blue">Gallery.</span>
+    </h2>
+
+    <p class="description">
+        A collection of moments, memories, and experiences
+        that represent different parts of my life.
+    </p>
+
+    <div class="gallery">
+
+        <div class="card">
+            <img src="future.jpg" alt="My Portrait">
+            <h3>My Personal Life</h3>
+            <p>A glimpse of who I am.</p>
+        </div>
+
+        <div class="card">
+            <img src="family.jpg" alt="My Family">
+            <h3>My Family</h3>
+            <p>The people who inspire and support me.</p>
+        </div>
+
+        <div class="card">
+            <img src="friends.jpg" alt="My Friends">
+            <h3>My Friends</h3>
+            <p>Memories and moments with people I value.</p>
+        </div>
+
+        <div class="card">
+            <img src="student.jpg" alt="My School Life">
+            <h3>Student Life</h3>
+            <p>My experiences and journey as a BSIT student.</p>
+        </div>
+
+        <div class="card">
+            <img src="culture.jpg" alt="My Culture">
+            <h3>My Culture</h3>
+            <p>Celebrating my Filipino and Bisaya identity.</p>
+        </div>
+
+        <div class="card">
+            <img src="hobbies.jpg" alt="My Hobbies">
+            <h3>My Hobbies</h3>
+            <p>The simple things that make me happy.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL REFLECTION -->
 
 <section id="reflection">
-<p class="tag">08 · Looking Back</p>
-<h2>My Journey Toward <span>Self-Understanding</span></h2>
-<div class="photo"><img src="reflection.jpg" alt="My Journey"></div>
-<div class="card">
-<p class="label">Final Reflection · </p>
-<p>
 
-After going through the different parts of this activity, I realized that I still have a lot to learn about myself. One of the most important things I realized is that I should not always depend on my parents, ate, or kuya. As I grow older, they will also have their own lives and families, so I need to learn how to stand on my own and become independent. I realized that I cannot always expect other people to be there to make decisions or solve problems for me.
+    <p class="section-label">MY OVERALL LEARNING EXPERIENCE</p>
 
-The topic that influenced me the most was the Future Self because it made me think more seriously about what I want to achieve. I realized that I still have many things to experience and many challenges to overcome before I reach my dreams. I want to finish my BSIT degree, work abroad, become financially stable, and eventually be able to support my parents.
+    <h2 class="section-title">
+        My Journey Toward
+        <span class="blue">Self-Understanding</span>
+    </h2>
 
-I also realized that I do not completely understand myself yet. Sometimes I become confused and end up just staring and thinking instead of doing what I need to do. However, I believe that these moments are also part of learning about myself.
+    <div class="card">
 
-One challenge that helped me grow was experiencing financial instability. I learned that having limited money can make many things difficult. Because of this, I told myself that I need to work harder so that someday I can afford the things I want and, more importantly, help my family.
+        <h3>IV. Final Reflection</h3>
 
-This journey taught me that understanding myself is not something that happens all at once. I am still growing, learning, and figuring things out. I will use what I learned to become more independent, work toward my goals, and build the future I want.</p>
-</div>
+        <p>
+        Throughout my Understanding the Self course, the most important realization I gained is that knowing myself is not only about understanding my personality or appearance. It is also about recognizing how my experiences, family, culture, relationships, and challenges have shaped the person I am today. I realized that I still have many things to improve, but I should also appreciate how far I have come.
+        </p>
+
+        <p>
+        Among all the topics we discussed, the Anthropological Perspective influenced me the most. Through this topic, I learned to appreciate my Filipino and Bisaya culture, including our traditions, beliefs, customs, and values. I became more aware of how my cultural background influences the way I think, behave, and interact with other people. It also reminded me to value our traditions, respect our elders, appreciate our family, and be proud of where I came from.
+        </p>
+
+        <p>
+        My understanding of myself has changed since the beginning of the semester. I have become more aware of my personality, emotions, strengths, and weaknesses. I understand better why I am sometimes shy, sensitive, emotional, and an overthinker. I also recognize that I can be caring, independent, and understanding. Most importantly, I learned that I should not always compare myself to others because everyone has their own qualities and journey.
+        </p>
+
+        <p>
+        Some personal challenges that helped me grow include my family situation, financial struggles, lack of confidence, insecurities, and fear of failure. These experiences were not always easy, but they taught me to become more independent, mature, and strong. My older sister's support also reminds me that I am not alone in facing life's challenges. I learned that even when things are difficult, I should continue working toward my dreams.
+        </p>
+
+        <p>
+        In the future, I will apply the lessons from this course by loving and accepting myself, becoming more confident, and avoiding unnecessary comparisons with others. I will also continue appreciating my culture and family, making responsible decisions, and improving myself. As a BSIT student, I will work hard to finish my studies, develop my skills, and find a stable job. My dream is to have a small house of my own, support myself, and provide for my family.
+        </p>
+
+        <p>
+        This journey taught me that self-discovery is a continuous process. I may not have everything figured out right now, but I believe that every experience teaches me something valuable. I will keep learning, growing, and fighting for the future I want because I believe that my sacrifices today will be worth it someday.
+        </p>
+
+    </div>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-<p>My Journey of Self-Discovery</p>
-<p>Understanding the Self · 2026</p>
-<p>Created by Lorenz Agustin</p>
-<a class="top" href="#top">Back to top ↑</a>
+    <p class="blue">My Journey of Self-Discovery</p>
+    <p>Understanding the Self | Electronic Portfolio</p>
+    <p>© 2026 All Rights Reserved</p>
 </footer>
 
 </body>
